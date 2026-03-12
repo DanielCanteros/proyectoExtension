@@ -1,0 +1,204 @@
+ /* Estilos generales y fondo difuminado de la página */
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #623652 0%, #303144 50%, #20222a 100%);
+        }
+
+        /* Contenedor principal de la tarjeta oscura */
+        .card-container {
+            background-color: #1a1c20;
+            width: 900px;
+            max-width: 95%;
+            border-radius: 24px;
+            padding: 40px 60px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Barra de navegación superior */
+        .navbar {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .navbar a {
+            color: #b0b0b0;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 400;
+            transition: color 0.3s;
+        }
+
+        .navbar a:hover {
+            color: #ffffff;
+        }
+
+        /* Área de contenido principal dividida en dos columnas */
+        .content-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Columna Izquierda (Textos y botón) */
+        .text-section {
+            flex: 1;
+            color: #ffffff;
+            z-index: 2;
+        }
+
+        .brand-title {
+            font-size: 48px;
+            font-weight: 900;
+            margin: 0 0 10px 0;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 26px;
+            font-weight: 700;
+            margin: 0 0 20px 0;
+            line-height: 1.2;
+        }
+
+        .description {
+            color: #8c8c8c;
+            font-size: 16px;
+            font-weight: 300;
+            margin: 0 0 60px 0;
+        }
+
+        .price {
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 20px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #ffffff;
+            color: #000000;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            background-color: #f0f0f0;
+        }
+
+        /* Columna Derecha (Imagen y círculo) */
+        .image-section {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 450px;
+        }
+
+        .yellow-circle {
+            position: absolute;
+            width: 380px;
+            height: 380px;
+            background-color: #e39d37;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .product-image {
+            position: relative;
+            z-index: 2;
+            height: 400px; /* Ajusta esto según tu imagen real */
+            object-fit: contain;
+            /* Si tienes la imagen del termo sin fondo, colócala en el src del HTML. */
+        }
+
+        /* Globos de texto (Tooltips) */
+        .tooltip {
+            position: absolute;
+            background-color: #ffffff;
+            color: #333333;
+            padding: 12px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Globo izquierdo */
+        .tooltip-left {
+            top: 25%;
+            left: -20px;
+        }
+        
+        /* Triángulo del globo izquierdo */
+        .tooltip-left::after {
+            content: '';
+            position: absolute;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%);
+            border-left: 10px solid #ffffff;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+
+        /* Globo superior derecho */
+        .tooltip-right {
+            top: -10px;
+            right: 0px;
+        }
+
+        /* Triángulo del globo derecho */
+        .tooltip-right::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 30px;
+            border-top: 10px solid #ffffff;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+        }
+
+        /* Diseño Responsivo Básico */
+        @media (max-width: 768px) {
+            .content-area {
+                flex-direction: column;
+                text-align: center;
+            }
+            .navbar {
+                justify-content: center;
+            }
+            .description {
+                margin-bottom: 30px;
+            }
+            .yellow-circle {
+                width: 300px;
+                height: 300px;
+            }
+            .product-image {
+                height: 320px;
+            }
+            .tooltip {
+                font-size: 12px;
+            }
+            .tooltip-left { left: 0; }
+        }
